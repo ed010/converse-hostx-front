@@ -27,5 +27,7 @@ export class Merchant {
   isGooglePayEnabled?: boolean;
   /** Apple Pay button shown on this merchant's payment pages (admin switch, off by default). */
   isApplePayEnabled?: boolean;
+  /** Card binding (saved cards) allowed; Binding logins required when on. */
+  isBindingEnabled?: boolean;
   currencies?: string[];
 }
