@@ -83,6 +83,7 @@ import { HostxTransactionsComponent } from "./components/employes/admin/main-pag
 import { LogsComponent } from "./components/employes/admin/main-page/pages/logs/logs.component";
 import { TransactionNotFoundComponent } from "./components/deals/transaction-not-found/transaction-not-found.component";
 import { Err404notFoundComponent } from "./components/deals/err404not-found/err404not-found.component";
+import { NotFoundViewComponent } from "./components/shared/not-found-view/not-found-view.component";
 import { HelpComponent } from "./components/employes/user/help/help.component";
 import { DatePipe } from "@angular/common";
 import { ReadonlyGuard } from "./guards/readonly.guard";
@@ -295,6 +296,7 @@ const appRouts: Routes = [
     LogsComponent,
     TransactionNotFoundComponent,
     Err404notFoundComponent,
+    NotFoundViewComponent,
     HelpComponent,
     ApTestComponent,
     LastFourDigitsPipe,

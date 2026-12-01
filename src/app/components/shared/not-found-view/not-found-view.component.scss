@@ -1,0 +1,104 @@
+// Colors sampled from the designer's 1440x800 mock-up (Desktop.svg, 2026-11-27).
+$navy: #002369;
+$bg-center: #dfe8fe;
+$bg-mid: #d5e2fd;
+$bg-edge: #c2d6fc;
+
+:host {
+  display: block;
+}
+
+.not-found {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 45% 42%, $bg-center 0%, $bg-mid 48%, $bg-edge 100%);
+  font-family: "Montserratarm-bold", "Montserrat", sans-serif;
+}
+
+// The two soft light discs of the mock-up (top-left and bottom-right), sized to the viewport width.
+.not-found__circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.32);
+
+  &--top {
+    width: 87.5vw;
+    height: 87.5vw;
+    left: -47.9vw;
+    top: -61.8vw;
+  }
+
+  &--bottom {
+    width: 90vw;
+    height: 90vw;
+    right: -49vw;
+    bottom: -69vw;
+    background: rgba(255, 255, 255, 0.28);
+  }
+}
+
+.not-found__header {
+  position: relative;
+  z-index: 1;
+  padding: 16px 32px;
+}
+
+.not-found__content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 28px);
+  padding: 0 16px 48px;
+}
+
+// The artwork is a crop of the flattened mock-up, background included: its edges fade out so it blends into the
+// CSS background. Swap for the clean Figma export when it arrives (then the mask can go).
+.not-found__art {
+  display: block;
+  width: 100%;
+  max-width: 980px;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+// Glass pill with the message.
+.not-found__message {
+  margin: 0;
+  padding: clamp(10px, 1.6vw, 22px) clamp(28px, 4.5vw, 64px);
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(214, 228, 255, 0.4) 100%);
+  box-shadow: 0 10px 30px rgba(40, 90, 210, 0.14), inset 0 2px 8px rgba(255, 255, 255, 0.75),
+    inset 0 -4px 10px rgba(120, 160, 240, 0.18);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: $navy;
+  font-family: inherit;
+  font-size: clamp(22px, 3.6vw, 52px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .not-found__header {
+    padding: 12px 16px;
+  }
+
+  .not-found__content {
+    padding-bottom: 15vh;
+  }
+}

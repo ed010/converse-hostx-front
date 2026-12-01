@@ -132,5 +132,9 @@
     "mainText1": "Ընդունեք",
     "mainText2": "վճարումներ ամբողջ",
     "mainText3": "աշխարհից C-Pay-ով"
+  },
+  "notFound": {
+    "pageNotFound": "Էջը չի գտնվել",
+    "transactionNotFound": "Գործարքը չի գտնվել"
   }
 }

@@ -134,5 +134,9 @@
     "mainText1": "Принимайте",
     "mainText2": "платежи по всему миру",
     "mainText3": "с помощью C-PAY"
+  },
+  "notFound": {
+    "pageNotFound": "Страница не найдена",
+    "transactionNotFound": "Транзакция не найдена"
   }
 }
