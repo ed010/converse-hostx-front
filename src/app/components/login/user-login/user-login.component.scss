@@ -193,6 +193,23 @@
             color: #3f00ff;
             text-align: end;
           }
+          .otp-actions {
+            display: flex;
+            justify-content: space-between;
+            button.link {
+              width: auto;
+              padding: 0;
+              background: none;
+              color: #3f00ff;
+              &:disabled {
+                color: #a9b4c2;
+                cursor: default;
+              }
+            }
+          }
+        }
+        .otp-sent {
+          gap: 2px;
         }
       }
     }

@@ -133,7 +133,24 @@
     "forgotPass": "Forgot password?",
     "mainText1": "Accept",
     "mainText2": "payments worldwide",
-    "mainText3": "with C-PAY"
+    "mainText3": "with C-PAY",
+    "invalidCredentials": "Invalid username or password",
+    "otp": {
+      "title": "Confirm login",
+      "sentTo": "We sent a one-time code to:",
+      "code": "Code",
+      "validFor": "The code is valid for {{seconds}} s",
+      "expired": "The code has expired. Request a new one.",
+      "confirm": "Confirm",
+      "resend": "Send a new code",
+      "back": "Back",
+      "wrong": "Wrong code. Attempts left: {{left}}",
+      "maxAttempts": "Too many attempts. Request a new code or log in again.",
+      "resendTooEarly": "The current code is still valid.",
+      "sessionExpired": "The login session has expired. Please log in again.",
+      "noContact": "No phone or email is registered for your merchant point to send the code to. Please contact the bank.",
+      "sendFailed": "The code could not be sent. Please try again later."
+    }
   },
   "notFound": {
     "pageNotFound": "Page Not Found",

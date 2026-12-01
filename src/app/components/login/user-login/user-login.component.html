@@ -323,7 +323,7 @@
       <span>{{ "login.mainText3" | translate }}</span>
     </div>
     <div class="right">
-      <form [formGroup]="loginForm" (ngSubmit)="loginUser()">
+      <form *ngIf="!challenge" [formGroup]="loginForm" (ngSubmit)="loginUser()">
         <div class="top">{{ "login.login" | translate }}</div>
         <div class="middle">
           <div class="field">
@@ -341,7 +341,7 @@
               }}</span>
             </div>
             <div class="pp wrong-password" *ngIf="showErrMessage">
-              Invalid username or password
+              {{ errMessage | translate }}
             </div>
           </div>
         </div>
@@ -351,6 +351,58 @@
           </button>
           <div class="fg-p">
             <span>{{ "login.forgotPass" | translate }}</span>
+          </div>
+        </div>
+      </form>
+
+      <!-- Second step on a new device: the one-time code sent to the merchant point's contact. -->
+      <form *ngIf="challenge" [formGroup]="codeForm" (ngSubmit)="verifyCode()">
+        <div class="top">{{ "login.otp.title" | translate }}</div>
+        <div class="middle">
+          <div class="field">
+            <div class="pp otp-sent">
+              <span>{{ "login.otp.sentTo" | translate }}</span>
+              <span class="active" *ngIf="challenge.sentToPhone">{{ challenge.sentToPhone }}</span>
+              <span class="active" *ngIf="challenge.sentToEmail">{{ challenge.sentToEmail }}</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="otp-code">{{ "login.otp.code" | translate }}</label>
+            <input
+              type="text"
+              id="otp-code"
+              formControlName="code"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+            />
+            <div class="pp">
+              <span *ngIf="secondsLeft > 0">{{
+                "login.otp.validFor" | translate: { seconds: secondsLeft }
+              }}</span>
+              <span *ngIf="secondsLeft === 0">{{ "login.otp.expired" | translate }}</span>
+            </div>
+            <div class="pp wrong-password" *ngIf="codeError">
+              {{ codeError | translate: codeErrorParams }}
+            </div>
+          </div>
+        </div>
+        <div class="bottom">
+          <button type="submit" [disabled]="codeForm.invalid || verifying">
+            {{ "login.otp.confirm" | translate }}
+          </button>
+          <div class="otp-actions">
+            <button type="button" class="link" (click)="backToPassword()">
+              {{ "login.otp.back" | translate }}
+            </button>
+            <button
+              type="button"
+              class="link"
+              [disabled]="secondsLeft > 0 || resending || !challenge.resendsLeft"
+              (click)="resendCode()"
+            >
+              {{ "login.otp.resend" | translate }}
+            </button>
           </div>
         </div>
       </form>
