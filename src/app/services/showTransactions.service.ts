@@ -33,6 +33,7 @@ export class ShowTransactionsService {
     status: number | null;
     start: string;
     end: string;
+    lang?: string;
   }) {
     return this.http.post(`/api/Payment/ExportTransactionsExcel`, body, {
       responseType: "blob",

@@ -497,6 +497,8 @@ export class UserTransactionComponent
       status: this.curStatus === 5 ? null : this.curStatus,
       start: this.dateFilters.start,
       end: this.dateFilters.end,
+      // Excel headers come back in the UI language.
+      lang: localStorage.getItem("lang") || "am",
     };
 
     this.shTrSer.exportTransactionsExcel(body).subscribe(
