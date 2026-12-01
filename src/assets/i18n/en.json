@@ -68,6 +68,7 @@
     "endDate": "Start date",
     "emailsend": "The receipt has been sent",
     "emailerror": "Wrong email address",
+    "emailSendFailed": "Couldn't send the receipt",
     "delete": "Delete",
     "deleteQuetion": "Are you sure you want to delete?",
     "selectPaidUnpaid": {

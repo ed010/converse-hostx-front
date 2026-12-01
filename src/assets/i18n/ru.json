@@ -68,6 +68,7 @@
     "endDate": "Дата окончания",
     "emailsend": "Квитанция отправлена",
     "emailerror": "Неправильный адрес электронной почты",
+    "emailSendFailed": "Не удалось отправить чек",
     "delete": "Удалить",
     "deleteQuetion": "Вы уверены, что хотите удалить?",
     "selectPaidUnpaid": {

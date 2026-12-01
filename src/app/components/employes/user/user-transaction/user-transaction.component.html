@@ -751,7 +751,7 @@
             *ngIf="errorSendMailSms"
             role="alert"
           >
-            {{ "transactions.emailerror" | translate }}
+            {{ emailErrorKey | translate }}
           </div>
           <div class="alert alert-success mt-3" *ngIf="sendedSms" role="alert">
             {{ "transactions.emailsend" | translate }}
