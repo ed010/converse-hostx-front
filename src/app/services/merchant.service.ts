@@ -72,6 +72,7 @@ export class MerchantService {
       isEpg: !!(raw.isEpg ?? raw.isEPG),
       isGooglePayEnabled: !!raw.isGooglePayEnabled,
       isBindingEnabled: !!raw.isBindingEnabled,
+      isLoginVerificationEnabled: !!raw.isLoginVerificationEnabled,
       currencies: Array.isArray(raw.currencies) ? raw.currencies : [],
       canChangeComment: !!raw.canChangeComment,
       status: this.normalizeMerchantStatus(raw.status),

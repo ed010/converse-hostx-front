@@ -307,6 +307,22 @@
           </div>
 
           <div class="bl">
+            <div class="name">Login code:&nbsp;</div>
+            <div class="data">
+              <input
+                (change)="changeLoginVerificationStatus($event)"
+                class="form-check-input"
+                [checked]="merchant?.isLoginVerificationEnabled"
+                type="checkbox"
+                title="Users of this merchant enter a code emailed to the merchant's email when they log in from a new device"
+              />
+              <span class="lv-note" *ngIf="loginCodeForAll">
+                on for all merchants (Settings → Login verification)
+              </span>
+            </div>
+          </div>
+
+          <div class="bl">
             <div class="name">Google Pay:&nbsp;</div>
             <div class="data">
               <input

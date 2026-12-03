@@ -29,5 +29,7 @@ export class Merchant {
   isApplePayEnabled?: boolean;
   /** Card binding (saved cards) allowed; Binding logins required when on. */
   isBindingEnabled?: boolean;
+  /** Login code on new devices for this merchant's users. */
+  isLoginVerificationEnabled?: boolean;
   currencies?: string[];
 }

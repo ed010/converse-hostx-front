@@ -72,6 +72,7 @@ import { DomainsComponent } from "./components/employes/admin/main-page/pages/se
 import { CardTypesComponent } from "./components/employes/admin/main-page/pages/settings/card-types/card-types.component";
 import { AppVersionComponent } from "./components/employes/admin/main-page/pages/settings/app-version/app-version.component";
 import { GooglePaySettingsComponent } from "./components/employes/admin/main-page/pages/settings/google-pay-settings/google-pay-settings.component";
+import { LoginVerificationSettingsComponent } from "./components/employes/admin/main-page/pages/settings/login-verification-settings/login-verification-settings.component";
 import { CardLogoComponent } from "./components/shared/card-logo/card-logo.component";
 import { MccComponent } from "./components/employes/admin/main-page/pages/settings/mcc/mcc.component";
 import { GroupsComponent } from "./components/employes/admin/main-page/pages/settings/groups/groups.component";
@@ -186,6 +187,7 @@ const appRouts: Routes = [
           { path: "card-types", component: CardTypesComponent },
           { path: "app-version", component: AppVersionComponent },
           { path: "google-pay", component: GooglePaySettingsComponent },
+          { path: "login-verification", component: LoginVerificationSettingsComponent },
           { path: "change-password", component: AdminChangePasswordComponent },
           { path: "groups/new-group", component: AddGroupComponent },
         ],
@@ -285,6 +287,7 @@ const appRouts: Routes = [
     CardTypesComponent,
     AppVersionComponent,
     GooglePaySettingsComponent,
+    LoginVerificationSettingsComponent,
     CardLogoComponent,
     MccComponent,
     GroupsComponent,

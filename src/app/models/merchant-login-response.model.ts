@@ -19,8 +19,8 @@ export interface LoginChallenge {
   otpRequired: true;
   challengeId: string;
   expiresInSeconds: number;
-  sentToPhone?: string | null;
-  sentToEmail?: string | null;
+  /** Masked registered email of the merchant point. */
+  sentToEmail: string;
   resendsLeft: number;
 }
 

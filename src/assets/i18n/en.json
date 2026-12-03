@@ -137,7 +137,7 @@
     "invalidCredentials": "Invalid username or password",
     "otp": {
       "title": "Confirm login",
-      "sentTo": "We sent a one-time code to:",
+      "sentTo": "We emailed a one-time code to:",
       "code": "Code",
       "validFor": "The code is valid for {{seconds}} s",
       "expired": "The code has expired. Request a new one.",
@@ -148,7 +148,7 @@
       "maxAttempts": "Too many attempts. Request a new code or log in again.",
       "resendTooEarly": "The current code is still valid.",
       "sessionExpired": "The login session has expired. Please log in again.",
-      "noContact": "No phone or email is registered for your merchant point to send the code to. Please contact the bank.",
+      "noContact": "No email is registered for your merchant point to send the code to. Please contact the bank.",
       "sendFailed": "The code could not be sent. Please try again later."
     }
   },

@@ -362,8 +362,7 @@
           <div class="field">
             <div class="pp otp-sent">
               <span>{{ "login.otp.sentTo" | translate }}</span>
-              <span class="active" *ngIf="challenge.sentToPhone">{{ challenge.sentToPhone }}</span>
-              <span class="active" *ngIf="challenge.sentToEmail">{{ challenge.sentToEmail }}</span>
+              <span class="active">{{ challenge.sentToEmail }}</span>
             </div>
           </div>
           <div class="field">
