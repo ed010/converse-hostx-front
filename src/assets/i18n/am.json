@@ -152,6 +152,7 @@
   },
   "notFound": {
     "pageNotFound": "Էջը չի գտնվել",
-    "transactionNotFound": "Գործարքը չի գտնվել"
+    "transactionNotFound": "Գործարքը չի գտնվել",
+    "toHomePage": "Գլխավոր էջ"
   }
 }

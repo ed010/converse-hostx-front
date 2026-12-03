@@ -154,6 +154,7 @@
   },
   "notFound": {
     "pageNotFound": "Page Not Found",
-    "transactionNotFound": "Transaction Not Found"
+    "transactionNotFound": "Transaction Not Found",
+    "toHomePage": "To home page"
   }
 }

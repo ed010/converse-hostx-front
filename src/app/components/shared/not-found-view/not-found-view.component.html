@@ -3,7 +3,7 @@
   <span class="not-found__circle not-found__circle--bottom" aria-hidden="true"></span>
 
   <div class="not-found__header">
-    <app-header></app-header>
+    <app-header [textLabels]="true"></app-header>
   </div>
 
   <div class="not-found__content">
@@ -15,5 +15,6 @@
       alt="404"
     />
     <h1 class="not-found__message">{{ messageKey | translate }}</h1>
+    <a class="not-found__home" [href]="homeUrl">{{ "notFound.toHomePage" | translate }}</a>
   </div>
 </main>

@@ -361,7 +361,14 @@
           stroke-linejoin="round"
         />
       </svg> -->
-      <div class="title">
+      <!-- Text variant ("English ⌄"), used by the not-found pages' design. -->
+      <div class="current-text" *ngIf="textLabels">
+        <span>{{ langNames[langText] || langNames.en }}</span>
+        <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+          <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="title" *ngIf="!textLabels">
         <div>
           <ng-container *ngIf="langText == 'en'">
             <svg
@@ -483,7 +490,18 @@
         </div>
       </div>
     </div>
-    <div class="nested n-lang">
+    <div class="nested n-lang text-list" *ngIf="textLabels">
+      <ul>
+        <li
+          *ngFor="let code of langOrder"
+          (click)="pickLang(code)"
+          [ngClass]="{ active: langText == code }"
+        >
+          {{ langNames[code] }}
+        </li>
+      </ul>
+    </div>
+    <div class="nested n-lang" *ngIf="!textLabels">
       <ul>
         <li
           (click)="changeLang('en')"

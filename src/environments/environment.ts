@@ -7,6 +7,8 @@ export const environment = {
   // Empty = same-origin / reverse-proxy. Set when calling API on another host.
   apiBaseUrl: "http://localhost:8080",
   // apiBaseUrl: "https://payxapi-test.conversebank.am",
+  // "To home page" on the 404 / transaction-not-found pages.
+  homeUrl: "/",
 };
 
 /*

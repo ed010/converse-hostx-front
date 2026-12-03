@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, Input, OnDestroy, OnInit } from "@angular/core";
 import { TranslateService } from "@ngx-translate/core";
 import { Subscription } from "rxjs";
 import { DataExchangeService } from "src/app/services/dataExchange.service";
@@ -10,6 +10,15 @@ import { normalizeLanguageCode } from "src/app/utils/language.util";
   styleUrls: ["./header.component.scss"],
 })
 export class HeaderComponent implements OnInit, OnDestroy {
+  /** Shows the language as its name ("English ⌄") instead of a flag; the not-found pages use it. */
+  @Input() textLabels = false;
+  readonly langOrder = ["en", "am", "ru"];
+  readonly langNames: Record<string, string> = {
+    en: "English",
+    am: "Հայերեն",
+    ru: "Русский",
+  };
+
   selectedLang: string = "en";
 
   langText = "en";
@@ -46,6 +55,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.languageForTransaction$.unsubscribe();
+  }
+
+  /** Text variant: switch the language and close the list (it stays open while the switch has focus). */
+  pickLang(lang: string) {
+    this.changeLang(lang);
+    (document.activeElement as HTMLElement | null)?.blur();
   }
 
   changeLang(lang: string) {

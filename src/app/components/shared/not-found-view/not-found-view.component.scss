@@ -1,5 +1,7 @@
-// Colors sampled from the designer's 1440x800 mock-up (Desktop.svg, 2026-11-27).
+// Figma "Converse Bank Web" › Page not found (node 2703-5172): Desktop 1440x800, iOS 375x800, Android 360x780.
+// Colors sampled from the designer's mock-up.
 $navy: #002369;
+$brand: #3f00ff;
 $bg-center: #dfe8fe;
 $bg-mid: #d5e2fd;
 $bg-edge: #c2d6fc;
@@ -13,7 +15,9 @@ $bg-edge: #c2d6fc;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  // clip, not just hidden: a hidden box can still be scrolled, and focusing the language switch scrolled it sideways.
   overflow: hidden;
+  overflow: clip;
   background: radial-gradient(ellipse at 45% 42%, $bg-center 0%, $bg-mid 48%, $bg-edge 100%);
   font-family: "Montserratarm-bold", "Montserrat", sans-serif;
 }
@@ -41,10 +45,17 @@ $bg-edge: #c2d6fc;
   }
 }
 
+// Logo left, "English ⌄" right: 44 px from the edges on desktop.
 .not-found__header {
   position: relative;
-  z-index: 1;
-  padding: 16px 32px;
+  z-index: 2;
+  padding: 40px 44px 0;
+
+  // The shared header sizes its logo itself (170x50); the design uses 145x44 here.
+  ::ng-deep .logo svg {
+    width: 145px !important;
+    height: 44px !important;
+  }
 }
 
 .not-found__content {
@@ -55,12 +66,10 @@ $bg-edge: #c2d6fc;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(8px, 2vw, 28px);
-  padding: 0 16px 48px;
+  padding: 0 16px 46px;
 }
 
-// The artwork is a crop of the flattened mock-up, background included: its edges fade out so it blends into the
-// CSS background. Swap for the clean Figma export when it arrives (then the mask can go).
+// The artwork is a crop of the mock-up, background included: its edges fade out so it blends into the CSS background.
 .not-found__art {
   display: block;
   width: 100%;
@@ -74,10 +83,10 @@ $bg-edge: #c2d6fc;
   mask-composite: intersect;
 }
 
-// Glass pill with the message.
+// Glass pill with the message: 585x101 with 52 px text on desktop, 285x50 with 25 px text on a phone.
 .not-found__message {
-  margin: 0;
-  padding: clamp(10px, 1.6vw, 22px) clamp(28px, 4.5vw, 64px);
+  margin: clamp(10px, 1.25vw, 18px) 0 0;
+  padding: clamp(7px, 1.18vw, 17px) clamp(36px, 5.2vw, 75px);
   border: 3px solid rgba(255, 255, 255, 0.85);
   border-radius: 999px;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(214, 228, 255, 0.4) 100%);
@@ -87,18 +96,62 @@ $bg-edge: #c2d6fc;
   backdrop-filter: blur(6px);
   color: $navy;
   font-family: inherit;
-  font-size: clamp(22px, 3.6vw, 52px);
+  font-size: clamp(25px, 3.6vw, 52px);
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
 }
 
+// "To home page": 158x47, brand purple, 37 px under the pill (34 px on a phone).
+.not-found__home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: clamp(34px, 2.6vw, 37px);
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: $brand;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 23px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+
+  &:hover,
+  &:focus {
+    background: darken($brand, 8%);
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(63, 0, 255, 0.35);
+    outline-offset: 2px;
+  }
+}
+
+// Phone (Figma iOS 375 / Android 360): logo 114x33 at 15/19 px, artwork a little wider than the screen.
 @media (max-width: 600px) {
   .not-found__header {
-    padding: 12px 16px;
+    padding: 19px 19px 0 15px;
+
+    ::ng-deep .logo svg {
+      width: 114px !important;
+      height: 33px !important;
+    }
   }
 
   .not-found__content {
-    padding-bottom: 15vh;
+    padding-bottom: 67px;
+  }
+
+  .not-found__message {
+    margin-top: 23px;
+  }
+
+  .not-found__art {
+    width: 103vw;
+    max-width: none;
   }
 }
