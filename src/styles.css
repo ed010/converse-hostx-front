@@ -39,6 +39,11 @@
   src: url('assets/fonts/Montserratarm-ExtraLight.otf');
 }
 
+@font-face {
+  font-family: 'Montserratarm-bold';
+  src: url('assets/fonts/Montserratarm-Bold.otf');
+}
+
 
 a {
   color: var(--uni--color);

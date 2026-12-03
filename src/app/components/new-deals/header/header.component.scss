@@ -31,6 +31,36 @@ header {
       align-items: center;
       gap: 5px;
     }
+    .current-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      // Montserratarm has no Cyrillic: fall back to a sans-serif for "Русский".
+      font-family: Montserratarm-Light, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      color: #1d1d1f;
+      svg {
+        color: #6b7280;
+      }
+    }
+    .text-list {
+      right: 0;
+      min-width: 130px;
+      li {
+        font-family: Montserratarm-Light, "Helvetica Neue", Arial, sans-serif;
+        font-size: 15px;
+        justify-content: flex-start !important;
+        padding: 10px 16px !important;
+        &:first-child {
+          border-top-left-radius: 10px;
+          border-top-right-radius: 10px;
+        }
+        &:last-child {
+          border-bottom-left-radius: 10px;
+          border-bottom-right-radius: 10px;
+        }
+      }
+    }
     .nested {
       display: none;
       position: absolute;

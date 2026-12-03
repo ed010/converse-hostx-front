@@ -47,8 +47,10 @@
         formControlName="comment"
       ></textarea>
     </div>
-    <div class="mb-3 toggles" *ngIf="canGenerateMultiQR">
-      <div class="tog">
+    <!-- Each toggle shows only when the bank granted it: "Multi QR" on the merchant user,
+         "Edit comments" on the merchant (admin merchant page). -->
+    <div class="mb-3 toggles" *ngIf="canGenerateMultiQR || canChangeComments">
+      <div class="tog" *ngIf="canGenerateMultiQR">
         <label for="multi" class="form-label">{{
           "qrModal.isMulti" | translate
         }}</label>
@@ -62,52 +64,18 @@
         </label>
       </div>
 
-      <div class="t">
-        <div class="tog">
-          <label for="changeComment" class="form-label">{{
-            "qrModal.changeComment" | translate
-          }}</label>
-          <label class="switch" id="changeComment">
-            <input
-              type="checkbox"
-              formControlName="canChangeComment"
-              (change)="changeCommentStatus($event)"
-            />
-            <span class="slider round"></span>
-          </label>
-        </div>
-      </div>
-    </div>
-
-    <div class="mb-3 toggles" *ngIf="!canGenerateMultiQR">
-      <div class="tog">
-        <label for="multi" class="form-label">{{
-          "qrModal.isMulti" | translate
+      <div class="tog" *ngIf="canChangeComments">
+        <label for="changeComment" class="form-label">{{
+          "qrModal.changeComment" | translate
         }}</label>
-        <label class="switch" id="multi">
+        <label class="switch" id="changeComment">
           <input
-            disabled
             type="checkbox"
-            formControlName="isMulti"
-            (change)="amDisable($event)"
+            formControlName="canChangeComment"
+            (change)="changeCommentStatus($event)"
           />
           <span class="slider round"></span>
         </label>
-      </div>
-      <div class="t">
-        <div class="tog">
-          <label for="changeCommentMultiOff" class="form-label">{{
-            "qrModal.changeComment" | translate
-          }}</label>
-          <label class="switch" id="changeCommentMultiOff">
-            <input
-              type="checkbox"
-              formControlName="canChangeComment"
-              (change)="changeCommentStatus($event)"
-            />
-            <span class="slider round"></span>
-          </label>
-        </div>
       </div>
     </div>
     <button class="btn btn-success" (click)="generateQR()">

@@ -72,6 +72,7 @@ import { DomainsComponent } from "./components/employes/admin/main-page/pages/se
 import { CardTypesComponent } from "./components/employes/admin/main-page/pages/settings/card-types/card-types.component";
 import { AppVersionComponent } from "./components/employes/admin/main-page/pages/settings/app-version/app-version.component";
 import { GooglePaySettingsComponent } from "./components/employes/admin/main-page/pages/settings/google-pay-settings/google-pay-settings.component";
+import { LoginVerificationSettingsComponent } from "./components/employes/admin/main-page/pages/settings/login-verification-settings/login-verification-settings.component";
 import { CardLogoComponent } from "./components/shared/card-logo/card-logo.component";
 import { MccComponent } from "./components/employes/admin/main-page/pages/settings/mcc/mcc.component";
 import { GroupsComponent } from "./components/employes/admin/main-page/pages/settings/groups/groups.component";
@@ -83,6 +84,7 @@ import { HostxTransactionsComponent } from "./components/employes/admin/main-pag
 import { LogsComponent } from "./components/employes/admin/main-page/pages/logs/logs.component";
 import { TransactionNotFoundComponent } from "./components/deals/transaction-not-found/transaction-not-found.component";
 import { Err404notFoundComponent } from "./components/deals/err404not-found/err404not-found.component";
+import { NotFoundViewComponent } from "./components/shared/not-found-view/not-found-view.component";
 import { HelpComponent } from "./components/employes/user/help/help.component";
 import { DatePipe } from "@angular/common";
 import { ReadonlyGuard } from "./guards/readonly.guard";
@@ -185,6 +187,7 @@ const appRouts: Routes = [
           { path: "card-types", component: CardTypesComponent },
           { path: "app-version", component: AppVersionComponent },
           { path: "google-pay", component: GooglePaySettingsComponent },
+          { path: "login-verification", component: LoginVerificationSettingsComponent },
           { path: "change-password", component: AdminChangePasswordComponent },
           { path: "groups/new-group", component: AddGroupComponent },
         ],
@@ -284,6 +287,7 @@ const appRouts: Routes = [
     CardTypesComponent,
     AppVersionComponent,
     GooglePaySettingsComponent,
+    LoginVerificationSettingsComponent,
     CardLogoComponent,
     MccComponent,
     GroupsComponent,
@@ -295,6 +299,7 @@ const appRouts: Routes = [
     LogsComponent,
     TransactionNotFoundComponent,
     Err404notFoundComponent,
+    NotFoundViewComponent,
     HelpComponent,
     ApTestComponent,
     LastFourDigitsPipe,

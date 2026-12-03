@@ -1,0 +1,20 @@
+<main class="not-found">
+  <span class="not-found__circle not-found__circle--top" aria-hidden="true"></span>
+  <span class="not-found__circle not-found__circle--bottom" aria-hidden="true"></span>
+
+  <div class="not-found__header">
+    <app-header [textLabels]="true"></app-header>
+  </div>
+
+  <div class="not-found__content">
+    <img
+      class="not-found__art"
+      src="assets/image/not-found/404-art.webp"
+      width="980"
+      height="455"
+      alt="404"
+    />
+    <h1 class="not-found__message">{{ messageKey | translate }}</h1>
+    <a class="not-found__home" [href]="homeUrl">{{ "notFound.toHomePage" | translate }}</a>
+  </div>
+</main>

@@ -18,6 +18,7 @@ import {
 } from "src/app/models/merchantUser.model";
 import { ApplePayService } from "src/app/services/applePay.service";
 import { GooglePayService } from "src/app/services/googlePay.service";
+import { LoginVerificationService } from "src/app/services/loginVerification.service";
 import { MerchantService } from "src/app/services/merchant.service";
 import { MerchantGroupService } from "src/app/services/merchantGroup.service";
 import { MerchantUserService } from "src/app/services/merchantUser.service";
@@ -42,6 +43,8 @@ function normalizeMerchantUserRow(raw: any): MerchantUser {
   styleUrls: ["./mercahnt-info.component.scss"],
 })
 export class MercahntInfoComponent implements OnInit, OnDestroy {
+  /** Settings → Login verification is on: every merchant gets the code whatever its own switch says. */
+  loginCodeForAll = false;
   merchantID: number;
   merchant: Merchant;
   user: MerchantUser = new MerchantUser();
@@ -73,12 +76,17 @@ export class MercahntInfoComponent implements OnInit, OnDestroy {
     private merchantGroupService: MerchantGroupService,
     private applePayService: ApplePayService,
     private googlePayService: GooglePayService,
+    private loginVerificationService: LoginVerificationService,
     private _snackBar: MatSnackBar,
     private dialog: MatDialog,
     private fb: FormBuilder
   ) {}
 
   ngOnInit() {
+    this.loginVerificationService.getSettings().subscribe(
+      (res) => (this.loginCodeForAll = !!res?.requiredForAll),
+      () => (this.loginCodeForAll = false)
+    );
     this.activatedRoute.queryParams.subscribe(
       (res) => {
         this.merchantID = parseInt(res["id"]);
@@ -150,6 +158,25 @@ export class MercahntInfoComponent implements OnInit, OnDestroy {
   }
 
   /** Shows or hides the Google Pay button on this merchant's payment pages (off by default). */
+  /** Login code on new devices for this merchant's users (ignored while Settings → Login verification is on). */
+  changeLoginVerificationStatus(e) {
+    const input = e.target as HTMLInputElement;
+    const enabled = input.checked;
+    this.loginVerificationService.setMerchantEnabled(this.merchant.merchantId, enabled).subscribe(
+      () => {
+        this.merchant.isLoginVerificationEnabled = enabled;
+        this._snackBar.open(enabled ? "Login code enabled" : "Login code disabled", "", {
+          duration: 3000,
+        });
+      },
+      (err) => {
+        input.checked = !enabled;
+        const errmer = err?.error?.errorMessage ?? err?.error?.message;
+        this._snackBar.open(errmer, "", { duration: 7000 });
+      }
+    );
+  }
+
   changeGooglePayStatus(e) {
     const input = e.target as HTMLInputElement;
     const enabled = input.checked;

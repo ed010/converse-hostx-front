@@ -93,8 +93,9 @@ export class MerchantCrudComponent implements OnInit {
       merchantOutPercent: ["", [Validators.required]],
       sphereOfActivity: [""],
       merchantGroup: [""],
-      tidBinding: ["", [Validators.required]],
-      bpcTidBindingPassword: ["", [Validators.required]],
+      // Required only while card binding is on, see applyBindingRequired.
+      tidBinding: [""],
+      bpcTidBindingPassword: [""],
       tidApi: ["", [Validators.required]],
       bpcTidApiPassword: ["", [Validators.required]],
       epgUsername: [""],
@@ -103,11 +104,15 @@ export class MerchantCrudComponent implements OnInit {
       merchantType: [1],
       isOffline: [false],
       isEpg: [false],
+      isBindingEnabled: [false],
       bankInternalTid: [""],
       bankInternalMid: [""],
       status: [""],
       currencies: this.formBuilder.array([], [atLeastOneCurrency()])
     });
+    this.merchantInfo
+      .get("isBindingEnabled")
+      .valueChanges.subscribe((on: boolean) => this.applyBindingRequired(on));
 
     this.merchantInfo.get("feeType").setValue(1);
     this.merchantInfo.get("merchantType").setValue(1);
@@ -151,6 +156,7 @@ export class MerchantCrudComponent implements OnInit {
     this.newMerchant.feeType = this.merchantInfo.get("feeType").value * 1;
     this.newMerchant.isOffline = this.merchantInfo.get("isOffline").value;
     this.newMerchant.isEpg = this.merchantInfo.get("isEpg").value;
+    this.newMerchant.isBindingEnabled = !!this.merchantInfo.get("isBindingEnabled").value;
     this.newMerchant.mcc = this.merchantInfo.get("mcc").value;
     if (this.merchantGroup) {
       this.newMerchant.merchantGroup =
@@ -383,6 +389,15 @@ export class MerchantCrudComponent implements OnInit {
     if (!this.merchantGroup) {
       this.reset();
     }
+  }
+
+  /** Binding / Binding password are required only while card binding is switched on (C-PAY to-do 11.26, item 7). */
+  private applyBindingRequired(enabled: boolean): void {
+    ["tidBinding", "bpcTidBindingPassword"].forEach((name) => {
+      const control = this.merchantInfo.get(name);
+      control.setValidators(enabled ? [Validators.required] : []);
+      control.updateValueAndValidity({ emitEvent: false });
+    });
   }
 
   reset() {

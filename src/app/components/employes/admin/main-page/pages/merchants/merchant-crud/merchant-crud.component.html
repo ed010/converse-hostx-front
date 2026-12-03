@@ -330,6 +330,13 @@
         </div>
 
         <div class="bl">
+          <div class="name">Card binding:&nbsp;</div>
+          <div class="data">
+            <input type="checkbox" formControlName="isBindingEnabled" />
+          </div>
+        </div>
+
+        <div class="bl">
           <div class="name">Currencies:</div>
           <div style="display: flex; gap: 10px; flex-wrap: wrap; user-select: none;">
             <div *ngFor="let currency of currencies" style="display: flex; gap: 3px;">
@@ -366,27 +373,30 @@
             </div>
           </div>
 
-          <div class="bl">
-            <div class="name">Binding*:&nbsp;</div>
-            <div class="data">
-              <input
-                type="text"
-                class="form-control"
-                formControlName="tidBinding"
-              />
+          <!-- Shown and required only while card binding is on (C-PAY to-do 11.26, item 7). -->
+          <ng-container *ngIf="merchantInfo.get('isBindingEnabled').value">
+            <div class="bl">
+              <div class="name">Binding*:&nbsp;</div>
+              <div class="data">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="tidBinding"
+                />
+              </div>
             </div>
-          </div>
 
-          <div class="bl">
-            <div class="name">Binding password*:&nbsp;</div>
-            <div class="data">
-              <input
-                type="text"
-                class="form-control"
-                formControlName="bpcTidBindingPassword"
-              />
+            <div class="bl">
+              <div class="name">Binding password*:&nbsp;</div>
+              <div class="data">
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="bpcTidBindingPassword"
+                />
+              </div>
             </div>
-          </div>
+          </ng-container>
 
           <div class="bl">
             <div class="name">EPG username:&nbsp;</div>
@@ -450,27 +460,30 @@
             </div>
           </div>
 
-          <div class="bl">
-            <div class="name">Binding:&nbsp;</div>
-            <div class="data">
-              <input
-                type="text"
-                class="form-control disabled"
-                formControlName="tidBinding"
-              />
+          <!-- Shown and required only while card binding is on (C-PAY to-do 11.26, item 7). -->
+          <ng-container *ngIf="merchantInfo.get('isBindingEnabled').value">
+            <div class="bl">
+              <div class="name">Binding:&nbsp;</div>
+              <div class="data">
+                <input
+                  type="text"
+                  class="form-control disabled"
+                  formControlName="tidBinding"
+                />
+              </div>
             </div>
-          </div>
 
-          <div class="bl">
-            <div class="name">Binding password:&nbsp;</div>
-            <div class="data">
-              <input
-                type="text"
-                class="form-control disabled"
-                formControlName="bpcTidBindingPassword"
-              />
+            <div class="bl">
+              <div class="name">Binding password:&nbsp;</div>
+              <div class="data">
+                <input
+                  type="text"
+                  class="form-control disabled"
+                  formControlName="bpcTidBindingPassword"
+                />
+              </div>
             </div>
-          </div>
+          </ng-container>
         </div>
       </div>
     </div>

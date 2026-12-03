@@ -9,6 +9,19 @@ export interface MerchantLoginResponse {
   expiredate?: string | null;
   merchantUserId: string | null;
   merchantUser?: Record<string, unknown> | null;
+  /** Only from VerifyLoginCode: kept per user and sent with later logins on this device. */
+  deviceToken?: string | null;
+  deviceTokenExpiresAt?: string | null;
+}
+
+/** Login answer for a device that is not trusted yet: a one-time code went to the merchant point's contact. */
+export interface LoginChallenge {
+  otpRequired: true;
+  challengeId: string;
+  expiresInSeconds: number;
+  /** Masked registered email of the merchant point. */
+  sentToEmail: string;
+  resendsLeft: number;
 }
 
 /** Response body from POST `/api/Login/RefreshToken` */

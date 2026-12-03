@@ -64,6 +64,8 @@ export class UserTransactionComponent
   dateFromTo: FormGroup;
   emailSend: FormGroup;
   errorSendMailSms: boolean = false;
+  /** i18n key of the receipt-email error: a bad address, or any other failure (e.g. a status with no receipt). */
+  emailErrorKey: string = "transactions.emailerror";
   sendedSms: boolean = false;
   disableEmailButton: boolean = false;
   canReverseMerchant: boolean = false;
@@ -495,6 +497,8 @@ export class UserTransactionComponent
       status: this.curStatus === 5 ? null : this.curStatus,
       start: this.dateFilters.start,
       end: this.dateFilters.end,
+      // Excel headers come back in the UI language.
+      lang: localStorage.getItem("lang") || "am",
     };
 
     this.shTrSer.exportTransactionsExcel(body).subscribe(
@@ -618,6 +622,11 @@ export class UserTransactionComponent
           }, 5000);
         },
         (err) => {
+          const code = err?.error?.errorCode;
+          this.emailErrorKey =
+            code === "INVALID_RECIPIENT_EMAIL" || code === "ValidationFailed"
+              ? "transactions.emailerror"
+              : "transactions.emailSendFailed";
           this.errorSendMailSms = true;
           this.disableEmailButton = false;
           setTimeout(() => {

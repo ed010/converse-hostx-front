@@ -5,7 +5,7 @@
         <div class="first-side">
           <div class="control-text-and-checkbox">
             <label for="inqDate" class="form-label"
-              >{{ "transactions.inqDate" | translate }}:
+              >{{ "transactions.inqDate" | translate }}
             </label>
             <label class="toggle-control">
               <input
@@ -19,7 +19,7 @@
           </div>
           <div class="control-text-and-checkbox">
             <label for="cardHolderName" class="form-label"
-              >{{ "transactions.cardNumber" | translate }}:
+              >{{ "transactions.cardNumber" | translate }}
             </label>
             <label class="toggle-control">
               <input
@@ -35,7 +35,7 @@
           </div>
           <div class="control-text-and-checkbox">
             <label for="payerApp" class="form-label"
-              >{{ "transactions.payerApp" | translate }}:
+              >{{ "transactions.payerApp" | translate }}
             </label>
             <label class="toggle-control">
               <input
@@ -49,7 +49,7 @@
           </div>
           <div class="control-text-and-checkbox">
             <label for="comment" class="form-label"
-              >{{ "transactions.comment" | translate }}:
+              >{{ "transactions.comment" | translate }}
             </label>
             <label class="toggle-control">
               <input
@@ -63,7 +63,7 @@
           </div>
           <div class="control-text-and-checkbox">
             <label for="state" class="form-label"
-              >{{ "transactions.department" | translate }}:
+              >{{ "transactions.department" | translate }}
             </label>
             <label class="toggle-control">
               <input
@@ -77,7 +77,7 @@
           </div>
           <div class="control-text-and-checkbox">
             <label for="cardType" class="form-label"
-              >{{ "transactions.cardType" | translate }}:
+              >{{ "transactions.cardType" | translate }}
             </label>
             <label class="toggle-control">
               <input
@@ -751,7 +751,7 @@
             *ngIf="errorSendMailSms"
             role="alert"
           >
-            {{ "transactions.emailerror" | translate }}
+            {{ emailErrorKey | translate }}
           </div>
           <div class="alert alert-success mt-3" *ngIf="sendedSms" role="alert">
             {{ "transactions.emailsend" | translate }}
